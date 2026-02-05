@@ -2,6 +2,8 @@ import { StyleSheet, Text, useColorScheme, View } from 'react-native'
 import React from 'react'
 import { Link } from 'expo-router'
 import { colors } from '../Colors';
+import ThemedView from '../components/ThemedView';
+import ThemedText from '../components/ThemedText';
 
 const About = () => {
 
@@ -10,10 +12,12 @@ const About = () => {
         const theme = colors[colorScheme];
         
   return (
-    <View style={[styles.container,{backgroundColor:theme.background}]}>
-      <Text style={{color:theme.text}} >About page</Text>
-      <Link href="/" style={[styles.link,{color:theme.text}]} > Home </Link>
-    </View>
+    <ThemedView style={styles.container}>
+      <ThemedText >About page</ThemedText>
+      <Link href="/" style={styles.link} > 
+        <ThemedText> Home </ThemedText>
+       </Link>
+    </ThemedView>
   )
 }
 

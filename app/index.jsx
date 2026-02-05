@@ -2,18 +2,25 @@ import { StyleSheet, Text, View ,Image} from 'react-native'
 import React from 'react'
 import Icon from '../assets/img/comic.png'
 import { Link } from 'expo-router'
+import ThemedView from '../components/ThemedView'
+import ThemedText from '../components/ThemedText'
+import ThemedCard from '../components/ThemedCard'
 const index = () => {
   return (
-    <View style={styles.container} > 
+    <ThemedView style={styles.container} > 
     <Image  source={Icon} style={{width:90,height:90,marginVertical:30}} />
-      <Text style={styles.title}>Welcome to App</Text>
-      <Text style={{marginBottom:30,marginTop:10}}>this is the best app ever</Text>
-      <View style={styles.card} > 
-        <Text>this is my card</Text>
-      </View>
-      <Link style={styles.link} href='/about' >About</Link>
-      <Link style={styles.link} href='/contact' >Contact</Link>
-    </View>
+      <ThemedText style={styles.title}>Welcome to App</ThemedText>
+      <ThemedText style={{marginBottom:30,marginTop:10}}>this is the best app ever</ThemedText>
+      <ThemedCard  > 
+        <ThemedText>this is my card</ThemedText>
+      </ThemedCard>
+      <Link style={styles.link} href='/login' >
+      <ThemedText> Login </ThemedText>
+      </Link>
+      <Link style={styles.link} href='/register' >
+      <ThemedText>register</ThemedText>
+      </Link>
+    </ThemedView>
   )
 }
 
@@ -29,12 +36,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         fontSize: 20
     },
-    card:{
-        backgroundColor: '#eee',
-        padding:30,
-        borderRadius: 5,
-        boxShadow: '5px 5px rgba(0,0,0,0.1)'
-    },
+    
     link:{
       marginVertical: 10,
       borderBottomWidth:1
